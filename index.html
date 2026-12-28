@@ -533,9 +533,9 @@ const HEAL=(()=>{const c=$('#cv'),x=c.getContext('2d'),I=new Image();let S=[],dr
  const heat=(px,py,r)=>{S.forEach(q=>{if(!q.h&&Math.hypot(q.X-px,q.Y-py)<r)q.h=.01;});if(!CALM&&drops.length<40)drops.push({x:px,y:py,r:34,t:1});go();};
  const at=(e)=>{const b=c.getBoundingClientRect();heat((e.clientX-b.left)*720/b.width,(e.clientY-b.top)*900/b.height,95);};
  c.addEventListener('pointermove',at);c.addEventListener('pointerdown',at);
- const pour=()=>{if(CALM){S.forEach(q=>q.h=1);draw();say();return;}let k=0;const f=()=>{heat(60+k*46%660,200+((k*137)%520),150);if(++k<26)setTimeout(f,55);else S.forEach(q=>{if(!q.h)q.h=.01;}),go();};f();};
+ let want=0;const pour=()=>{if(!I.naturalWidth){want=1;return;}if(CALM){S.forEach(q=>q.h=1);draw();say();return;}let k=0;const f=()=>{heat(60+k*46%660,200+((k*137)%520),150);if(++k<26)setTimeout(f,55);else S.forEach(q=>{if(!q.h)q.h=.01;}),go();};f();};
  const again=()=>{mk();was=-1;draw();say();};
- $('#pour').addEventListener('click',pour);$('#scr').addEventListener('click',again);I.onload=()=>{again();if(!CALM){const o=new IntersectionObserver(L=>{if(L[0].isIntersecting){o.disconnect();let k=0;const f=()=>{heat(110+k*26,330+Math.sin(k/3)*70,80);if(++k<20)setTimeout(f,60);};setTimeout(f,500);}},{threshold:.5});o.observe(c);}};I.src='assets/img/mc20.jpg';
+ $('#pour').addEventListener('click',pour);$('#scr').addEventListener('click',again);I.onload=()=>{again();if(want)pour();if(!CALM){const o=new IntersectionObserver(L=>{if(L[0].isIntersecting){o.disconnect();let k=0;const f=()=>{heat(110+k*26,330+Math.sin(k/3)*70,80);if(++k<20)setTimeout(f,60);};setTimeout(f,500);}},{threshold:.5});o.observe(c);}};I.src='assets/img/mc20.jpg';
  return{left,say:()=>{was=-1;if(S.length)say();}};})();
 onLang(()=>{$('#gr').innerHTML=CARS.map(c=>`<button type="button" data-c="${c}"><img src="assets/img/${c}.jpg" alt="" width="675" height="1200" loading="lazy"><span>${T('g.'+c)}<small>${T('g.'+c+'L')}</small></span></button>`).join('');pl();HEAL.say();});
     /* ---------- ENGINE (keep) ---------- */
